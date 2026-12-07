@@ -1,6 +1,265 @@
 // 專題。每篇一個物件，最新的放最前面。圖表資料放在 charts，文字分 zh / en。
 window.FEATURES = [
 {
+ id: "singapore-rwa-map",
+ date: "2026-12-04",
+ charts: {
+  sgline: {
+   type: "timeline", x0: 2025.75, x1: 2027.3, today: "2026-12-04",
+   kinds: {law: {zh: "法規或框架發布", en: "Rule or framework published"}, launch: {zh: "已上線或實際發行", en: "Live or issued"}, draft: {zh: "試點、實驗或諮詢", en: "Pilot, experiment or consultation"}, plan: {zh: "規劃中或待核實", en: "Planned or unverified"}},
+   rows: [
+    {zh: "法規", en: "Rules", ev: [
+     {d: "2023-08", k: "law", zh: "MAS 定案單一幣種穩定幣框架（釘在左緣）［8］", en: "MAS finalises the single-currency stablecoin framework (pinned left) [8]"},
+     {d: "2026-09-01", k: "draft", zh: "支付服務法修正草案諮詢，新設穩定幣發行牌照［8］", en: "Payment Services Act amendment consultation, new stablecoin issuance licence [8]"},
+     {d: "2026-10-16", k: "draft", zh: "穩定幣草案意見截止；生效時程未定［8］", en: "Stablecoin consultation closes; no commencement date [8]"},
+     {d: "2026-11-19", k: "law", zh: "Guardian 代幣化抵押品框架發布［5］", en: "Guardian Tokenised Collateral Framework published [5]"}
+    ]},
+    {zh: "央行基礎設施", en: "Central bank rails", ev: [
+     {d: "2026-09-23", k: "plan", zh: "代幣化 MAS Bills 第一檔 100 萬新幣（排程，發行結果未見公告）［3］", en: "First tokenised MAS Bill, S$1m (scheduled; result not announced) [3]"},
+     {d: "2026-10-09", k: "plan", zh: "第二檔 1,000 萬新幣（排程，發行結果未見公告）［3］", en: "Second, S$10m (scheduled; result not announced) [3]"},
+     {d: "2026-11-06", k: "launch", zh: "第三檔 1 億新幣發行，批發 CBDC 結算，超額認購［2］", en: "Third, S$100m issued, settled in wholesale CBDC, oversubscribed [2]"},
+     {d: "2026-11-19", k: "draft", zh: "BLOOM 發布：24 家業界成員、3 個監理機關［4］", en: "BLOOM launched: 24 industry members, 3 policymakers [4]"},
+     {d: "2027-03", k: "plan", zh: "下一階段實盤試驗（2027 年，月份未定）［2］", en: "Next live trial phase (2027, month not set) [2]"}
+    ]},
+    {zh: "市場產品", en: "Market products", ev: [
+     {d: "2025-11-10", k: "launch", zh: "DBS 與 Franklin 代幣化美元貨幣基金，先開放財富客戶［9］", en: "DBS and Franklin tokenised USD money fund, wealth clients first [9]"},
+     {d: "2025-12", k: "launch", zh: "Phillip 美元貨幣基金代幣化版本（報導時已推出）［10］", en: "Tokenised Phillip USD money fund (launched as reported) [10]"},
+     {d: "2026-02", k: "plan", zh: "sgBENJI 開放一般零售（原訂 2026 年第一季，待核實）［9］", en: "sgBENJI opens to retail (planned for Q1 2026, unverified) [9]"}
+    ]}
+   ]
+  }
+ },
+ zh: {
+  kicker: "專題｜新加坡",
+  title: "新加坡 RWA 落地地圖：哪些已經在跑、哪些還在試、接下來怎麼走",
+  dek: "新加坡領先的地方不是哪一檔代幣化產品，而是央行親自把結算資產、抵押品規則和跨境連接一層層鋪好。這篇把目前的落地案例、試點和法規規劃放在同一張地圖上，並對照台灣的位置。",
+  asof: "資料截至 2026 年 12 月 4 日；MAS 官方頁面為主，民間產品現況部分依媒體報導",
+  blocks: [
+   {summary: ["真正商轉的 RWA 仍以代幣化貨幣基金為主，例如 DBS 與 Franklin 的美元貨幣基金；MAS 自己也說商業採用還侷限在小生態圈［1］［9］［11］。", "MAS 的重心在基礎設施：11 月 6 日以批發 CBDC 結算發行 1 億新幣代幣化央行票據，11 月 19 日推出 BLOOM 結算平台與 Guardian 代幣化抵押品框架［2］［4］［5］。", "法規上，穩定幣立法草案已完成諮詢但生效日未定，銀行發穩定幣須另設子公司，代幣化存款另走指引；對台灣銀行最可借鏡的是先鋪結算與抵押品，再推產品［1］［8］。"]},
+   {toc: true},
+   {kpis: [["代幣化 MAS Bills", "1 億新幣", "4 週期，五家主要交易商，超額認購［2］"], ["BLOOM 成員", "24＋3", "24 家業界成員加 3 個監理機關［4］"], ["穩定幣立法", "草案階段", "意見 10 月 16 日截止，生效日未定［8］"], ["商轉主力", "貨幣基金", "債券與存款多在試點［1］［10］"]]},
+   {h: "一張圖看新加坡的推進順序"},
+   {chart: "sgline", h: "圖一｜新加坡 RWA 相關進展時間軸", desc: "時間軸分三列。法規：2023 年 8 月穩定幣框架定案、2026 年 9 月穩定幣修法草案諮詢、10 月 16 日意見截止、11 月 19 日 Guardian 代幣化抵押品框架。央行基礎設施：9 月與 10 月兩檔小額代幣化 MAS Bills 排程、11 月 6 日 1 億新幣發行、11 月 19 日 BLOOM、2027 年下一階段實盤試驗。市場產品：2025 年 11 月 DBS 與 Franklin 代幣化貨幣基金、2025 年 12 月 Phillip 代幣化貨幣基金、原訂 2026 年第一季零售開放。", note: "實心圓為法規或框架發布、方塊為已上線或實際發行、空心圓為試點或諮詢、虛線圓為規劃中或待核實。2027 年事件的位置為示意，月份未定；2023 年事件釘在左緣。"},
+   {p: "時間軸可以看出一個清楚的順序：先有穩定幣規則的原則，再由央行在自己的帳本上發行代幣化票據、用批發 CBDC 結算，接著補上抵押品和跨境結算的共同框架。市場產品並沒有等這些全部完成，但規模一直上不去，原因之一就是結算資產和抵押品用途還沒打通［1］［5］。"},
+   {h: "落地地圖：已上線、試點、規劃"},
+   {table: [["項目", "類型", "狀態", "規模或參與者", "來源"], ["代幣化 MAS Bills", "央行票據", "實際發行，但在測試網", "第三檔 1 億新幣；DBS、匯豐、OCBC、渣打、UOB；只限機構投資人", "［2］［3］"], ["批發 CBDC 結算", "結算資產", "實盤結算銀行間支付與 MAS Bills", "測試網將改名為 SG Digital Ledger", "［1］［2］"], ["BLOOM", "結算平台", "協作試驗", "Circle、Coinbase、DBS、JPMorgan、Ripple、StraitsX、Visa 等 24 家", "［4］"], ["Guardian 代幣化抵押品框架", "業界框架", "已發布，不是 MAS 立場", "DBS、渣打、UOB、UBS、SGX、ISDA 等", "［5］"], ["Global Layer One", "互通標準", "標準已建立，組織已成立", "五家全球金融機構", "［1］"], ["Project Meridian FX", "跨境 PvP", "模擬實驗", "英格蘭銀行、泰國央行、MAS；Partior", "［6］"], ["Project Simbolon", "歐元對新幣 PvP", "概念驗證", "德國央行、MAS、Deutsche Bank、DBS", "［7］"], ["DBS 與 Franklin 代幣化貨幣基金", "基金", "財富客戶可申購，零售開放待核實", "最低 20 美元，MAS 核准", "［9］"], ["Phillip 代幣化美元貨幣基金", "基金", "報導時已推出", "既有基金的鏈上版本", "［10］"], ["Maybank 代幣化貨幣基金", "基金", "規劃中，時程不明", "經由 Marketnode，BNP Paribas 參與", "［10］"]]},
+   {p: "另外有幾個市場上常被提到的案例，例如 Partior 跨行清算網路、DBS Token Services、DBS 以太坊結構型票據、UBS 的 uMINT 代幣化貨幣基金、StraitsX 的 XSGD 新幣穩定幣，以及 ADDX、InvestaX 等私募代幣化平台。這些是依過往公開資料整理，本專題沒有重新查證 2026 年的現況與規模，引用前請先核實。"},
+   {h: "央行怎麼鋪路"},
+   {p: "代幣化 MAS Bills 是整套設計的錨。MAS 在自己營運的新幣測試網上原生發行，不是先發傳統票據再上鏈，結算資產是批發型 CBDC［2］。發行日程頁列出三檔，金額從 100 萬、1,000 萬放大到 1 億新幣；只有 1 億那一檔有正式的發行結果公告，五家主要交易商參與，認購超過發行額一倍［2］［3］。投資人只限機構投資人，主要交易商每次至少要認購五分之一［3］。"},
+   {p: "下一步是擴大發行規模、引進更多機構，並把代幣化 MAS Bills 用到抵押品管理；2027 年會做下一階段實盤試驗，MAS 也計畫引入外國公債與貨幣基金等常用抵押品［1］［2］。同時，測試網會改名為 SG Digital Ledger，定位從實驗環境變成營運型的公共結算設施，採用規模則取決於市場需求［1］。"},
+   {p: "BLOOM 是 Project Orchid 的後續，目標是讓代幣化商業銀行貨幣與符合監理期望的穩定幣，都能用來做國內與跨境結算，涵蓋企業資金管理、貿易融資，甚至 AI 代理在限額內付款［4］。Guardian 抵押品框架則提醒兩件事：資產代幣化後不會自動取得抵押品資格；鏈上轉移也不等於法律上的效力與終局性，建議先從美國國債回購、貨幣基金代幣這類熟悉資產開始［5］。"},
+   {h: "法規與規劃"},
+   {table: [["議題", "新加坡的做法", "狀態"], ["穩定幣發行", "新設獨立發行牌照；儲備 100% 隔離信託、按面值贖回；考慮規定最低現金或存款比例", "草案，意見 10 月 16 日截止，生效日未定［8］"], ["付息", "發行人不得付息；發行人與通路的分潤不在禁止範圍", "草案［8］"], ["跨國發行", "可個案豁免、開放跨國共同發行；可認可外國穩定幣", "草案［8］"], ["系統性穩定幣", "MAS 可指定境內外穩定幣為系統性，不合規可要求下架", "草案［8］"], ["銀行發穩定幣", "須另設非銀行持牌子公司", "草案［8］"], ["代幣化存款", "不納入穩定幣框架，另發指引", "MAS 表示已發布［1］"], ["資本市場產品代幣化", "更新代幣化指引、與新加坡法學院處理私法問題", "規劃中，無日期［1］"]]},
+   {h: "新加坡與台灣對照"},
+   {table: [["面向", "新加坡", "台灣"], ["母法", "支付服務法既有架構，穩定幣以修法納入［8］", "虛擬資產服務法 2026 年 7 月 22 日公布，子法草案意見至 12 月 16 日［15］"], ["穩定幣準備", "100% 隔離信託，考慮最低存款比例［8］", "央行草案：流通超過 100 億元部分，依活期存款準備率（說明列 10.775%）繳存央行、不計息［13］"], ["銀行角色", "發穩定幣須另設子公司；代幣化存款另有指引［1］［8］", "銀行兼營限保管、兌換、移轉、承銷，兌換與移轉限法人（金管會草案，媒體轉述待核實）［14］"], ["央行基礎設施", "批發 CBDC 實際結算代幣化央行票據［2］", "尚未見央行代幣化票據或批發 CBDC 結算計畫"], ["抵押品", "業界框架已發布，計畫引入外國公債與貨幣基金［1］［5］", "尚未見代幣化抵押品規範"], ["國際連接", "BLOOM、GL1、與英、德、泰央行的跨境實驗［1］［4］［6］［7］", "尚未參與相關多邊平台"]]},
+   {p: "台灣這一欄「尚未見」的項目，是指本專題追蹤範圍內沒有找到公開資料，不代表主管機關沒有內部研究。"},
+   {h: "台灣的銀行可以怎麼看", bank: true, lead: "重點：新加坡的經驗是先把結算資產和抵押品用途打通，產品才有流動性；台灣的銀行不必搶第一檔產品，但要先決定自己在這條鏈上的位置。"},
+   {list: ["先選路線：穩定幣子公司或代幣化存款。新加坡要求銀行另設子公司發穩定幣，台灣央行草案又讓大型穩定幣負擔不計息準備金，兩條路的資本與資金成本差很多，要先算清楚。", "從貨幣基金與債券切入。新加坡真正商轉的是代幣化貨幣基金，台灣的銀行可以先用外幣貨幣基金或債券做內部代幣化與帳務試點。", "把抵押品當成第一個機構用例。參考 Guardian 框架的八個生命週期步驟，先做同業回購或保證金的概念驗證，並請法務釐清終局性與優先權。", "準備好受託與保管能力。新加坡的穩定幣與代幣化產品都需要隔離信託與保管，這也是台灣子法開放銀行兼營的項目。", "接觸國際平台。可評估以觀察員或合作夥伴身分接觸 BLOOM 或 GL1，至少讓技術選型和標準跟國際一致。", "在 12 月 16 日前回饋子法。可以把新加坡的跨國共同發行、代幣化存款另立指引等做法，當作意見的參考。"]},
+   {h: "觀察清單"},
+   {table: [["指標", "為什麼重要"], ["新加坡穩定幣修法送國會與生效日", "決定 MAS 監管穩定幣何時能正式發行"], ["代幣化 MAS Bills 2027 年實盤試驗規模與參與者", "是否從五家主要交易商擴大到更多機構"], ["SG Digital Ledger 正式營運時程", "央行級結算設施從試驗走向營運"], ["BLOOM 首批實際交易", "代幣化存款與穩定幣能否真的用於跨境結算"], ["sgBENJI 等代幣化基金的零售開放與規模", "檢驗市場需求是否跟得上基礎設施"]]},
+   {h: "方法與限制"},
+   {p: "MAS 相關內容以官方新聞稿、演講、發行日程頁與報告為主［1］至［7］。穩定幣草案細節依 Gibson Dunn 客戶通訊［8］，民間產品依媒體報導［9］［10］，屬次級來源。代幣化 MAS Bills 前兩檔只見於發行日程，正式發行結果未見公告。Guardian 框架 PDF 後段為工具摘要，未逐字核對。台灣欄位依本站先前追蹤的央行與金管會草案。時間軸 2027 年位置為示意。本文不構成投資或法律建議。"}
+  ],
+  sources: [
+   ["MAS：Keynote by MD Chia Der Jiun at SFF 2026（11 月 19 日）", "https://www.mas.gov.sg/news/speeches/2026/keynote-address-by-md-at-the-singapore-fintech-festival-2026", false],
+   ["MAS：Successful issuance of tokenised MAS Bills on the SGD Test Network（11 月 19 日）", "https://www.mas.gov.sg/news/media-releases/2026/mas-announces-successful-issuance-of-tokenised-mas-bills-on-the-singapore-dollar-test-network", false],
+   ["MAS：Tokenised MAS Bill 發行日程", "https://www.mas.gov.sg/bonds-and-bills/auctions-and-issuance-calendar/mas-bills-type-tokenised-mas-bill", false],
+   ["MAS：BLOOM", "https://www.mas.gov.sg/schemes-and-initiatives/bloom", false],
+   ["MAS：Guardian Tokenised Collateral Framework（11 月 19 日）", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/guardian-tokenised-collateral-framework", false],
+   ["MAS：Project Meridian FX APAC（11 月 13 日）", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/project-meridian-fx-apac", false],
+   ["MAS：Project Simbolon（11 月 16 日）", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/project-simbolon", false],
+   ["Gibson Dunn：Singapore publishes draft legislation to implement its stablecoin framework", "https://www.gibsondunn.com/singapore-publishes-draft-legislation-to-implement-its-stablecoin-framework/", true],
+   ["Blockhead：Singapore's first retail tokenized fund via DBS–Franklin（2025 年 11 月 10 日）", "https://www.blockhead.co/2025/11/10/singapores-first-retail-tokenized-fund-goes-live-through-dbs-franklin-partnership/", true],
+   ["Asia Asset Management：Singapore's push to make tokenisation mainstream（2025 年 12 月）", "https://www.asiaasset.com/digital-assets/singapores-push-to-make-tokenisation-mainstream-makes-headway/", true],
+   ["Fintech News Singapore：MAS plans next phase of wholesale CBDC settlement（10 月 12 日）", "https://fintechnews.sg/138851/digitalassets/mas-wholesale-cbdc-tokenised-assets/", true],
+   ["Three Squared Nine：SFF 2026 key takeaways（11 月 24 日）", "https://threesquarednine.com/publications/singapore-fintech-festival-2026-key-takeaways-on-cross-border-rules-payment-costs-and-mass-ai-and-tokenisation-agenda/", true],
+   ["中央銀行：預告訂定穩定幣發行準備金繳存及查核辦法（11 月 24 日）", "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html", false],
+   ["加密城市：虛擬資產服務法 8 大子法草案懶人包（11 月 11 日）", "https://www.cryptocity.tw/news/taiwan-fsc-eight-crypto-regulations-vasp-stablecoin-lending", true],
+   ["金管會：法規草案預告平台", "https://law.fsc.gov.tw/DraftForum.aspx", false]
+  ]
+ },
+ en: {
+  kicker: "Feature | Singapore",
+  title: "Singapore's RWA map: what is live, what is in trial, and what comes next",
+  dek: "Singapore's lead is not any one tokenised product but a central bank that has laid down settlement assets, collateral rules and cross-border links layer by layer. This feature puts live cases, pilots and planned rules on one map and compares them with Taiwan.",
+  asof: "Data as of 4 December 2026; mainly official MAS pages, with private products based on press reports",
+  blocks: [
+   {summary: ["Commercially live RWAs are still mostly tokenised money funds, such as the DBS–Franklin USD fund; MAS itself says commercial adoption remains confined to small ecosystems [1][9][11].", "MAS's focus is infrastructure: on 6 November it issued S$100m of tokenised central bank bills settled in wholesale CBDC, and on 19 November launched the BLOOM settlement platform and the Guardian Tokenised Collateral Framework [2][4][5].", "On rules, the stablecoin bill has finished consultation but has no commencement date, banks must issue stablecoins through a separate entity, and tokenised deposits get their own guidance; the main lesson for Taiwan's banks is settlement and collateral first, products second [1][8]."]},
+   {toc: true},
+   {kpis: [["Tokenised MAS Bills", "S$100m", "4-week, five primary dealers, oversubscribed [2]"], ["BLOOM members", "24 + 3", "24 industry members plus 3 policymakers [4]"], ["Stablecoin law", "Draft", "Consultation closed 16 Oct; no commencement date [8]"], ["Live workhorse", "Money funds", "Bonds and deposits mostly in pilots [1][10]"]]},
+   {h: "Singapore's sequence at a glance"},
+   {chart: "sgline", h: "Figure 1 | Timeline of Singapore RWA developments", desc: "Timeline in three rows. Rules: stablecoin framework finalised August 2023, amendment consultation September 2026, closing 16 October, Guardian collateral framework 19 November. Central bank rails: two small tokenised MAS Bills scheduled in September and October, S$100m issued on 6 November, BLOOM on 19 November, next live trial in 2027. Market products: DBS–Franklin tokenised money fund November 2025, Phillip tokenised money fund December 2025, retail opening planned for Q1 2026.", note: "Solid dot: rule or framework published; square: live or issued; open ring: pilot or consultation; dashed ring: planned or unverified. The 2027 position is illustrative, month not set; the 2023 event is pinned to the left edge."},
+   {p: "The timeline shows a clear order: stablecoin principles first, then the central bank issuing tokenised bills on its own ledger and settling them in wholesale CBDC, then shared frameworks for collateral and cross-border settlement. Market products did not wait for all of this, but their scale has stayed small, partly because settlement assets and collateral uses are not yet connected [1][5]."},
+   {h: "The map: live, pilot, planned"},
+   {table: [["Item", "Type", "Status", "Size or participants", "Source"], ["Tokenised MAS Bills", "Central bank bills", "Issued, but on a test network", "Third issue S$100m; DBS, HSBC, OCBC, StanChart, UOB; institutional investors only", "[2][3]"], ["Wholesale CBDC settlement", "Settlement asset", "Live settlement of interbank payments and MAS Bills", "Test network to be renamed SG Digital Ledger", "[1][2]"], ["BLOOM", "Settlement platform", "Collaborative trials", "24 members incl. Circle, Coinbase, DBS, J.P. Morgan, Ripple, StraitsX, Visa", "[4]"], ["Guardian Tokenised Collateral Framework", "Industry framework", "Published; not an MAS position", "DBS, StanChart, UOB, UBS, SGX, ISDA and others", "[5]"], ["Global Layer One", "Interoperability standard", "Standards set; organisation formed", "Five global financial institutions", "[1]"], ["Project Meridian FX", "Cross-border PvP", "Simulated experiment", "Bank of England, Bank of Thailand, MAS; Partior", "[6]"], ["Project Simbolon", "EUR/SGD PvP", "Proof of concept", "Bundesbank, MAS, Deutsche Bank, DBS", "[7]"], ["DBS–Franklin tokenised money fund", "Fund", "Open to wealth clients; retail opening unverified", "US$20 minimum, MAS-authorised", "[9]"], ["Tokenised Phillip USD money fund", "Fund", "Launched as reported", "On-chain version of an existing fund", "[10]"], ["Maybank tokenised money fund", "Fund", "Planned, timing unclear", "Via Marketnode, with BNP Paribas", "[10]"]]},
+   {p: "Other frequently cited cases include the Partior interbank network, DBS Token Services, DBS structured notes on Ethereum, UBS's uMINT tokenised money fund, StraitsX's XSGD stablecoin, and private-market platforms such as ADDX and InvestaX. These come from earlier public information; this feature did not re-verify their 2026 status or scale, so check before citing."},
+   {h: "How the central bank is laying the rails"},
+   {p: "Tokenised MAS Bills anchor the design. MAS issues them natively on its own SGD test network rather than tokenising conventional bills, and settles them in wholesale CBDC [2]. The issuance calendar lists three issues growing from S$1m to S$10m to S$100m; only the S$100m issue has a published result, with five primary dealers and bids more than double the issue size [2][3]. Only institutional investors may apply, and each primary dealer must take at least a fifth of every issue [3]."},
+   {p: "Next steps are larger issues, more institutions and use of tokenised MAS Bills in collateral management, with a further live trial phase in 2027; MAS also plans to bring in common collateral such as foreign government bonds and money funds [1][2]. The test network will be renamed SG Digital Ledger and repositioned from an experiment into an operational public settlement utility, with adoption depending on market demand [1]."},
+   {p: "BLOOM succeeds Project Orchid. It aims to let tokenised commercial bank money and stablecoins that meet regulatory expectations settle domestic and cross-border transactions, covering treasury management, trade finance and even AI agents paying within limits [4]. The Guardian collateral framework makes two points: tokenising an asset does not make it eligible collateral, and an on-chain transfer is not the same as legal effect and finality; it suggests starting with familiar assets such as US Treasury repo and money fund tokens [5]."},
+   {h: "Rules and plans"},
+   {table: [["Issue", "Singapore's approach", "Status"], ["Stablecoin issuance", "New stand-alone issuance licence; 100% segregated trust reserves, redemption at par; considering a minimum cash or deposit share", "Draft; consultation closed 16 Oct; no commencement date [8]"], ["Interest", "Issuers may not pay interest; issuer–distributor revenue sharing is outside the ban", "Draft [8]"], ["Cross-border issuance", "Case-by-case exemptions for multi-jurisdiction issuance; recognition of foreign stablecoins", "Draft [8]"], ["Systemic stablecoins", "MAS may designate onshore or offshore stablecoins as systemic and order delisting if non-compliant", "Draft [8]"], ["Bank-issued stablecoins", "Must use a separate non-bank licensed entity", "Draft [8]"], ["Tokenised deposits", "Outside the stablecoin framework, with separate guidance", "MAS says published [1]"], ["Tokenised capital markets products", "Update the tokenisation guide; work with the Singapore Academy of Law on private law", "Planned, no date [1]"]]},
+   {h: "Singapore and Taiwan compared"},
+   {table: [["Area", "Singapore", "Taiwan"], ["Parent law", "Existing Payment Services Act, amended to cover stablecoins [8]", "Virtual Asset Service Act promulgated 22 July 2026; draft regulations open for comment until 16 December [15]"], ["Stablecoin reserves", "100% segregated trust, considering a minimum deposit share [8]", "Central bank draft: the part above NT$10bn is held at the central bank at the demand-deposit reserve ratio (10.775% in the explanatory note), unremunerated [13]"], ["Banks' role", "Separate entity to issue stablecoins; separate guidance for tokenised deposits [1][8]", "Banks may add custody, exchange, transfer and underwriting, with exchange and transfer for legal persons only (FSC drafts as reported, unverified) [14]"], ["Central bank rails", "Wholesale CBDC settling tokenised central bank bills [2]", "No tokenised central bank bills or wholesale CBDC settlement plan seen"], ["Collateral", "Industry framework published; foreign bonds and money funds planned [1][5]", "No tokenised collateral rules seen"], ["International links", "BLOOM, GL1 and experiments with the UK, German and Thai central banks [1][4][6][7]", "Not yet in comparable multilateral platforms"]]},
+   {p: "Where the Taiwan column says not seen, this feature found no public information within its tracking scope; it does not mean regulators have no internal work."},
+   {h: "What Taiwan's banks can take from this", bank: true, lead: "Bottom line: Singapore shows that products only gain liquidity once settlement assets and collateral uses are connected; Taiwan's banks need not race to the first product, but should decide where they sit in this chain."},
+   {list: ["Choose a route first: stablecoin subsidiary or tokenised deposits. Singapore requires banks to issue stablecoins through a separate entity, and Taiwan's central bank draft adds unremunerated reserves for large stablecoins, so the capital and funding costs of the two routes differ sharply.", "Start with money funds and bonds. Tokenised money funds are what is live in Singapore; Taiwan's banks can pilot internal tokenisation and accounting with foreign-currency money funds or bonds.", "Make collateral the first institutional use case. Use the Guardian framework's eight lifecycle steps for an interbank repo or margin proof of concept, and have legal teams settle finality and priority.", "Build trustee and custody capability. Singapore's stablecoins and tokenised products need segregated trusts and custody, which Taiwan's draft rules also open to banks.", "Engage international platforms. Consider approaching BLOOM or GL1 as an observer or partner so technology and standards stay aligned internationally.", "Comment on the draft rules by 16 December. Singapore's multi-jurisdiction issuance and separate tokenised-deposit guidance are useful reference points."]},
+   {h: "Watch list"},
+   {table: [["Signal", "Why it matters"], ["Singapore's stablecoin bill reaching Parliament and commencing", "Decides when MAS-regulated stablecoins can actually be issued"], ["Size and participants of the 2027 tokenised MAS Bills trial", "Whether it widens beyond the five primary dealers"], ["SG Digital Ledger operating timeline", "A central bank settlement utility moving from trial to operation"], ["BLOOM's first real transactions", "Whether tokenised deposits and stablecoins actually settle cross-border"], ["Retail opening and scale of sgBENJI and other tokenised funds", "Tests whether demand keeps up with infrastructure"]]},
+   {h: "Method and limitations"},
+   {p: "MAS content relies on official releases, speeches, the issuance calendar and reports [1]–[7]. Stablecoin draft details follow a Gibson Dunn client alert [8] and private products follow press reports [9][10], all secondary. The first two tokenised MAS Bills appear only in the calendar, with no published results. The latter part of the Guardian PDF was read as a tool summary, not verbatim. The Taiwan column follows this site's earlier tracking of central bank and FSC drafts. The 2027 timeline position is illustrative. Nothing here is investment or legal advice."}
+  ],
+  sources: [
+   ["MAS: Keynote by MD Chia Der Jiun at SFF 2026 (19 November)", "https://www.mas.gov.sg/news/speeches/2026/keynote-address-by-md-at-the-singapore-fintech-festival-2026", false],
+   ["MAS: Successful issuance of tokenised MAS Bills on the SGD Test Network (19 November)", "https://www.mas.gov.sg/news/media-releases/2026/mas-announces-successful-issuance-of-tokenised-mas-bills-on-the-singapore-dollar-test-network", false],
+   ["MAS: Tokenised MAS Bill issuance calendar", "https://www.mas.gov.sg/bonds-and-bills/auctions-and-issuance-calendar/mas-bills-type-tokenised-mas-bill", false],
+   ["MAS: BLOOM", "https://www.mas.gov.sg/schemes-and-initiatives/bloom", false],
+   ["MAS: Guardian Tokenised Collateral Framework (19 November)", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/guardian-tokenised-collateral-framework", false],
+   ["MAS: Project Meridian FX APAC (13 November)", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/project-meridian-fx-apac", false],
+   ["MAS: Project Simbolon (16 November)", "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/project-simbolon", false],
+   ["Gibson Dunn: Singapore publishes draft legislation to implement its stablecoin framework", "https://www.gibsondunn.com/singapore-publishes-draft-legislation-to-implement-its-stablecoin-framework/", true],
+   ["Blockhead: Singapore's first retail tokenized fund via DBS–Franklin (10 November 2025)", "https://www.blockhead.co/2025/11/10/singapores-first-retail-tokenized-fund-goes-live-through-dbs-franklin-partnership/", true],
+   ["Asia Asset Management: Singapore's push to make tokenisation mainstream (December 2025)", "https://www.asiaasset.com/digital-assets/singapores-push-to-make-tokenisation-mainstream-makes-headway/", true],
+   ["Fintech News Singapore: MAS plans next phase of wholesale CBDC settlement (12 October)", "https://fintechnews.sg/138851/digitalassets/mas-wholesale-cbdc-tokenised-assets/", true],
+   ["Three Squared Nine: SFF 2026 key takeaways (24 November)", "https://threesquarednine.com/publications/singapore-fintech-festival-2026-key-takeaways-on-cross-border-rules-payment-costs-and-mass-ai-and-tokenisation-agenda/", true],
+   ["Central Bank of the ROC (Taiwan): draft Regulations on Stablecoin Issuance Reserve Deposits and Examination (24 November)", "https://www.cbc.gov.tw/tw/cp-302-195226-fa371-1.html", false],
+   ["CryptoCity: explainer on eight draft regulations under the Virtual Asset Service Act (11 November)", "https://www.cryptocity.tw/news/taiwan-fsc-eight-crypto-regulations-vasp-stablecoin-lending", true],
+   ["FSC: draft regulations notice forum", "https://law.fsc.gov.tw/DraftForum.aspx", false]
+  ]
+ }
+},
+
+{
+ id: "ai-lattice-crypto",
+ date: "2026-12-01",
+ charts: {
+  pace: {
+   type: "timeline", x0: 2026.45, x1: 2027.08, today: "2026-12-01",
+   kinds: {law: {zh: "標準定案", en: "Standard finalised"}, launch: {zh: "研究或聲明發表", en: "Research or statement published"}, draft: {zh: "未經同行審查", en: "Not yet peer-reviewed"}, plan: {zh: "預估", en: "Expected"}},
+   rows: [
+    {zh: "Anthropic", en: "Anthropic", ev: [
+     {d: "2026-07-28", k: "launch", zh: "7 輪 AES-128 攻擊快 200–800 倍；後量子候選 HAWK 金鑰強度減半［6］", en: "7-round AES-128 attack 200–800x faster; post-quantum candidate HAWK's key strength halved [6]"},
+     {d: "2026-10-16", k: "launch", zh: "找出 NIST 橢圓曲線種子來歷，明言不是弱點［7］", en: "Traces the origin of NIST curve seeds; explicitly not a weakness [7]"},
+     {d: "2026-10-26", k: "draft", zh: "指數時間假說反證預印本（OpenAI 同期也發表）［8］", en: "Exponential Time Hypothesis refutation preprint (OpenAI published one too) [8]"},
+     {d: "2026-11-30", k: "launch", zh: "格密碼量子演算法：4 篇論文、約 541 頁［1］［2］", en: "Quantum algorithm for lattice problems: 4 papers, about 541 pages [1][2]"}
+    ]},
+    {zh: "審查與監理", en: "Review", ev: [
+     {d: "2026-11", k: "launch", zh: "IOSCO 發布量子運算對金融市場影響最終報告［9］", en: "IOSCO final report on quantum computing and financial markets [9]"},
+     {d: "2026-11-30", k: "launch", zh: "CIRG 發表初步評估：目前不實用，但可能被改進［3］", en: "CIRG initial assessment: impractical today but likely to improve [3]"}
+    ]}
+   ]
+  }
+ },
+ zh: {
+  kicker: "專題｜資安",
+  title: "AI 破解密碼學的最新進展：格密碼量子攻擊對金融與區塊鏈代表什麼？",
+  dek: "Anthropic 11 月 30 日發表一組格密碼研究，攻擊的是準備取代 RSA 和橢圓曲線的後量子密碼。這篇整理它做到什麼、還做不到什麼，以及金融業和區塊鏈接下來該怎麼調整遷移計畫。",
+  asof: "資料截至 2026 年 12 月 1 日；Anthropic 論文本體未能直接讀取，內容依 CIRG 聲明與媒體轉述",
+  orig: ["原文：Anthropic 格密碼論文（GitHub，2026 年 11 月 30 日；本文未能直接讀取）", "https://github.com/anthropics/formal-math/tree/main/lattices"],
+  blocks: [
+   {summary: ["Anthropic 用內部 Claude 模型找到一個針對部分模格問題的量子演算法，理論上比過去的方法快，但常數大到對 ML-KEM、ML-DSA 實際參數不可行［2］［3］。", "現行的 RSA 和橢圓曲線、比特幣和以太坊都不受這次結果影響；受影響的是後量子遷移方向，也就是業界對結構化格的長期信心［1］［3］。", "CIRG 預期攻擊會被改進，但仍建議繼續遷移；金融機構該做的是混合部署、選高參數、分散演算法，並把系統做成能快速抽換［3］。"]},
+   {toc: true},
+   {kpis: [["論文規模", "4 篇／約 541 頁", "以 Lean 形式化驗證（次級轉述）［2］"], ["攻擊類型", "量子演算法", "針對部分 Ring／Module-LWE［3］"], ["對 NIST 標準", "目前不實用", "成本遠超過現有攻擊［3］"], ["CIRG 預期", "會被改進", "仍建議繼續後量子遷移［3］"]]},
+   {h: "這次發表了什麼"},
+   {p: "Anthropic 11 月 30 日公開四篇論文，合計約 541 頁，表示是用尚未發布的內部 Claude 模型找到的［1］［2］。核心是一個量子演算法，針對部分 Ring-LWE 和 Module-LWE 的變體，時間複雜度為準多項式［2］［3］。NIST 2024 年定案的金鑰交換標準 ML-KEM 和簽章標準 ML-DSA，都建立在這類問題上［12］。"},
+   {p: "論文標題自稱 galactic，意思是常數大到天文級。CIRG 說它需要的計算量遠超過既有攻擊，而既有攻擊本來就遠在實際能力之外；加速只在環的維度變大時才明顯，而 NIST 標準把維度固定在 256，是靠增加模的階數提高安全性［3］。CIRG 也指出，對主流格密碼的傳統攻擊、以及對非結構化格的量子攻擊，都沒有改進［3］。"},
+   {p: "Anthropic 表示，它測試過能不能把方法延伸成對現行系統的實際攻擊，結果不行［1］；但它也說，這降低了業界對結構化格的長期信心［2］。證明以 Lean 形式化驗證，但敘述是否等於論文主張，仍需讀者判斷［2］。發表過程有些摩擦：據 TNW 報導，Anthropic 原定參加 MIT 的負責任揭露討論，臨時取消［4］。"},
+   {h: "這是一連串成果中的一篇"},
+   {chart: "pace", h: "圖一｜2026 年 AI 密碼研究與審查時間線", desc: "時間軸分兩列。Anthropic：7 月 AES 與 HAWK 攻擊、10 月橢圓曲線種子來歷、10 月指數時間假說反證預印本、11 月 30 日格密碼量子演算法。審查與監理：11 月 IOSCO 最終報告、11 月 30 日 CIRG 初步評估。", note: "實心圓為標準定案、方塊為研究或聲明發表、空心圓為未經同行審查。IOSCO 報告封面只寫 2026 年 11 月。"},
+   {p: "從 7 月到 11 月，每隔一兩個月就有一項沒人預料到的結果。共同點是：每一項都刻意說明不影響現行系統，但 AI 找到密碼學新結果的速度，已經從以年計變成以月計［4］［6］［7］。"},
+   {h: "對金融體系的影響"},
+   {table: [["對象", "這次結果的直接影響", "真正的長期風險", "建議"], ["網銀與 API（TLS）", "無：用 RSA、橢圓曲線", "量子電腦與「先截收、後解密」", "先上傳統加 ML-KEM 的混合金鑰交換"], ["支付與卡片、SWIFT PKI", "無", "量子電腦破解現行簽章", "盤點憑證與到期日，規劃遷移順序"], ["已部署的後量子加密", "目前無，長期信心下降", "格攻擊被改進到實際參數", "保留混合模式，改用 ML-KEM-1024 等高參數"], ["長期簽章與根憑證", "目前無", "數十年存續期內任一基礎被破", "評估雜湊型簽章 SLH-DSA，或雙簽"], ["HSM 與供應商", "無", "更換演算法的速度跟不上", "合約要求演算法可抽換與後量子時程"]]},
+   {p: "現行系統不受這次結果直接影響，它們的威脅仍是未來的量子電腦執行 Shor 演算法。受影響的是遷移方向：原本「直接換成 ML-KEM、ML-DSA」的規劃，需要加上混合部署、高參數和演算法多元化。CIRG 的建議包括選擇各應用能負擔的最高安全等級、混用數學基礎不同的方案、讓系統能快速替換單一方案，以及標準化更多元的公鑰方案［3］。NIST 2025 年 3 月已選定非格密碼的 HQC 作為備援金鑰交換方案［13］。"},
+   {h: "對區塊鏈的影響"},
+   {p: "比特幣和以太坊用的是 secp256k1 橢圓曲線簽章，與格密碼無關，報導中受訪的研究者也認為沒有立即威脅［1］［4］。比特幣真正的風險仍是量子電腦與已公開的公鑰：依 Project Eleven 2026 年 2 月快照，約 691 萬 BTC 當時位於公鑰已公開的地址［10］。"},
+   {p: "受影響的是後量子簽章的選擇。BIP-360 本身不指定簽章方案［11］，社群遲早要在格型（ML-DSA、Falcon）與雜湊型之間選。格型簽章較小，對區塊空間友善；雜湊型假設更保守但大得多，IOSCO 報告提到有測試網換用後量子簽章後吞吐量下降約九成［9］。這次結果讓格型方案多一層長期不確定，選擇更兩難，社群共識可能更慢。保管機構常用的後量子門檻簽章多建立在格上，也還在研究階段。"},
+   {h: "未來的三種情境"},
+   {scen: [
+     {t: "慢慢改進，始終不實用", px: "可能性：較高", v: "影響：中", p: "攻擊被改進但停在理論；業界調高參數、混合部署成為標準，雜湊型與非格方案角色變大。", cond: "後續論文只改善常數或適用範圍，沒有觸及實際參數。", fail: "出現對 ML-KEM-768 等級參數的具體成本估算下降。", calc: "依 CIRG「可合理預期會被改進」與目前成本差距判斷［3］。"},
+     {t: "延伸到實際參數", px: "可能性：較低", v: "影響：高", p: "即使仍需量子電腦，NIST 標準也得調整；只裝單一格型方案、無法抽換的系統代價最大。", cond: "有人把加速延伸到固定維度、提高階數的參數設計。", fail: "改進持續只對大維度有效。", calc: "依 CIRG 對維度與階數的說明推論［3］。"},
+     {t: "傳統密碼出現突破", px: "可能性：未見跡象", v: "影響：極高", p: "AI 找到不需量子電腦就能削弱橢圓曲線或 RSA 的方法，警示期大幅縮短。", cond: "出現針對橢圓曲線離散對數或大數分解的新經典演算法。", fail: "AI 成果持續集中在簡化版本、候選方案與量子演算法。", calc: "目前 Anthropic 成果都明言不影響現行系統［1］［6］［7］。"}
+   ], badge: "情境示意，不是機率預測；可能性為作者依現有資料的判斷。"},
+   {h: "時間上的判斷"},
+   {table: [["期間", "預期發展"], ["2026–2027", "消化期：格攻擊被重新檢驗與改進；混合部署與演算法多元化成為建議做法；比特幣 BIP-360、361 難以在這段時間啟用"], ["2028–2030", "監理時程浮現：金融業的檢查重點可能從「有沒有計畫」變成「完成多少」"], ["2030 以後", "IOSCO 報告轉述的「保守估計」為 2030–2035 年出現相關量子電腦，該句未註明出處［9］"]]},
+   {h: "台灣的銀行可以怎麼看", bank: true, lead: "重點：未來最大的風險不是密碼哪天突然被破，而是從發現弱點到被利用的時間越來越短，換密碼的速度要跟得上。"},
+   {list: ["建立密碼資產清單。列出每個系統的演算法、金鑰長度與憑證到期日，這是任何遷移的前提。", "對外連線先上混合模式。網銀與 API 閘道先導入傳統加 ML-KEM 的混合金鑰交換，因為「先截收、後解密」風險最高。", "長期簽章不押單一數學基礎。根憑證與長期保存文件評估雜湊型簽章，或格型加雜湊型雙簽。", "把可抽換寫進採購。HSM、憑證機構、託管與 MPC 供應商都要求演算法可抽換，並提供後量子時程。", "虛擬資產業務先看簽章能不能換。做保管、代幣化存款或穩定幣準備資產時，把底層鏈與供應商能否更換簽章列為准入條件。", "把 AI 密碼研究列入固定追蹤。預先定好出現哪種結果就要重新評估參數，例如格攻擊的成本估算下降到實際參數範圍。"]},
+   {h: "觀察清單"},
+   {table: [["指標", "為什麼重要"], ["Anthropic 或其他團隊的後續論文", "攻擊是否延伸到固定維度、提高階數的實際參數"], ["CIRG 後續聲明與成員名單", "目前聲明未列出成員，獨立性與共識程度待觀察"], ["NIST 對混合部署與參數的指引", "決定金融業遷移是否要改用高參數或非格方案"], ["比特幣後量子簽章的選擇", "格型或雜湊型，影響區塊空間與遷移時程"], ["保管與 MPC 供應商的後量子路線圖", "銀行託管業務的准入條件"]]},
+   {h: "方法與限制"},
+   {p: "Anthropic 放在 GitHub 的論文本體因網站限制未能直接讀取，演算法內容依 CIRG 聲明［3］與媒體轉述［1］［2］［4］［5］。CIRG 聲明未列出成員，媒體稱為 21 位來自 MIT、Stanford、EPFL 等機構的密碼學家，屬次級來源。聲明中最小參數組的運算量數字在網頁擷取時上標遺失，本文未引用具體數字。IOSCO 的 2030–2035 年估計未註明出處，不是 IOSCO 自己的機率估計［9］。情境與可能性為作者推論。本文不構成投資建議。"}
+  ],
+  sources: [
+   ["CoinDesk：Anthropic confirms major cryptography advance（11 月 30 日）", "https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences", true],
+   ["SteamDB：Anthropic publishes Claude's galactic quantum attack on lattice cryptography（彙整）", "https://steamdb.com/en/ai/anthropic-lattice-quantum-algorithm", true],
+   ["CIRG：Initial Assessment of Anthropic's Findings on Lattice Cryptography（11 月 30 日）", "https://cirg.org/statements/1/", false],
+   ["The Next Web：Anthropic's cryptography result is real but theoretical", "https://thenextweb.com/news/anthropic-cryptography-result-theoretical-not-rsa", true],
+   ["AP（WSLS 轉載）：Anthropic says it found a theoretical way to crack encryption", "https://www.wsls.com/tech/2026/12/01/anthropic-says-it-found-a-theoretical-way-to-crack-encryption-that-protects-the-internet/", true],
+   ["Anthropic：Discovering cryptographic weaknesses with Claude（7 月 28 日）", "https://www.anthropic.com/research/discovering-cryptographic-weaknesses", false],
+   ["Anthropic：Claude reveals ECDSA curve origins（10 月 16 日）", "https://www.anthropic.com/research/ecdsa-curve-origins", false],
+   ["arXiv：ETH is Dead, Long Live SH（MIT 等）", "https://arxiv.org/pdf/2611.02650", false],
+   ["IOSCO：Implications of Quantum Computing on Financial Markets（最終報告）", "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD833.pdf", false],
+   ["Project Eleven：比特幣橢圓曲線簽章曝險（區塊 936,882）", "https://report.projecteleven.com/section-2/elliptic-curve-digital-signatures", true],
+   ["BIP-360：Pay-to-Merkle-Root（GitHub，Draft）", "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki", false],
+   ["NIST：三項後量子密碼 FIPS 標準核定（2024 年 8 月）", "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved", false],
+   ["NIST：選定 HQC 為第五個後量子加密演算法（2025 年 3 月）", "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption", false]
+  ]
+ },
+ en: {
+  kicker: "Feature | Security",
+  title: "AI and the newest attack on cryptography: what a quantum lattice algorithm means for finance and blockchains",
+  dek: "On 30 November Anthropic published lattice cryptography research that targets the post-quantum schemes meant to replace RSA and elliptic curves. This feature sets out what it does and does not do, and how financial firms and blockchains should adjust their migration plans.",
+  asof: "Data as of 1 December 2026; Anthropic's papers could not be read directly, so the content follows the CIRG statement and press coverage",
+  orig: ["Original: Anthropic lattice papers (GitHub, 30 November 2026; not read directly for this feature)", "https://github.com/anthropics/formal-math/tree/main/lattices"],
+  blocks: [
+   {summary: ["Using an internal Claude model, Anthropic found a quantum algorithm for certain module-lattice problems that is asymptotically faster than earlier methods, but with constants so large that it is impractical for ML-KEM and ML-DSA parameters [2][3].", "RSA, elliptic curves, Bitcoin and Ethereum are untouched; what is affected is the direction of post-quantum migration, namely long-term confidence in structured lattices [1][3].", "CIRG expects the attack to improve but still recommends continuing the migration; financial firms should use hybrids, higher parameters and diverse algorithms, and make systems quick to swap [3]."]},
+   {toc: true},
+   {kpis: [["Papers", "4 / ~541 pages", "Formally verified in Lean (as reported) [2]"], ["Attack type", "Quantum algorithm", "Against some Ring/Module-LWE variants [3]"], ["NIST standards", "Impractical today", "Cost far above existing attacks [3]"], ["CIRG view", "Likely to improve", "Still recommends continuing PQC migration [3]"]]},
+   {h: "What was published"},
+   {p: "On 30 November Anthropic released four papers totalling about 541 pages, saying the results were found with unreleased internal Claude models [1][2]. At its core is a quantum algorithm against some variants of Ring-LWE and Module-LWE that runs in quasi-polynomial time [2][3]. ML-KEM for key exchange and ML-DSA for signatures, the standards NIST finalised in 2024, are built on this kind of problem [12]."},
+   {p: "The paper title calls the algorithm galactic, meaning its constants are astronomically large. CIRG says it needs vastly more computation than existing attacks, which are already far out of practical reach; the speed-up only grows with the ring degree, while the NIST standards fix the degree at 256 and raise security through module rank [3]. CIRG also notes no improvement in classical attacks on mainstream lattice schemes, or in quantum attacks on unstructured lattices [3]."},
+   {p: "Anthropic says it tested whether the method could be extended into a practical attack on deployed systems, and it could not [1]; it also says the result lowers long-term confidence in structured lattices [2]. The proofs are formalised in Lean, but whether the formal statements match the papers' claims is for readers to judge [2]. Disclosure was not entirely smooth: TNW reports that Anthropic pulled out of a responsible-disclosure session at MIT at the last minute [4]."},
+   {h: "One result in a series"},
+   {chart: "pace", h: "Figure 1 | AI cryptography research and review in 2026", desc: "Timeline in two rows. Anthropic: AES and HAWK attacks in July, NIST curve-seed origins in October, an Exponential Time Hypothesis refutation preprint in October, and the lattice quantum algorithm on 30 November. Review: IOSCO's final report in November and CIRG's initial assessment on 30 November.", note: "A solid dot marks a finalised standard, a square a published result or statement, an open ring a result not yet peer-reviewed. The IOSCO report cover gives only November 2026."},
+   {p: "From July to November, an unexpected result arrived every month or two. Each was careful to say it does not affect deployed systems, but the pace at which AI finds new cryptographic results has shifted from years to months [4][6][7]."},
+   {h: "Impact on the financial system"},
+   {table: [["Area", "Direct impact of this result", "Real long-term risk", "Recommendation"], ["Online banking and APIs (TLS)", "None: RSA and elliptic curves", "Quantum computers and harvest-now-decrypt-later", "Deploy hybrid classical plus ML-KEM key exchange first"], ["Payments, cards, SWIFT PKI", "None", "Quantum attacks on current signatures", "Inventory certificates and expiry dates; sequence the migration"], ["Post-quantum crypto already deployed", "None today; lower long-term confidence", "Lattice attacks improving to real parameters", "Keep hybrids; move to higher parameters such as ML-KEM-1024"], ["Long-lived signatures and root certificates", "None today", "Any single foundation failing over decades", "Consider hash-based SLH-DSA, or dual signatures"], ["HSMs and vendors", "None", "Algorithm changes slower than threats", "Require algorithm agility and a post-quantum timeline in contracts"]]},
+   {p: "Deployed systems are not directly affected; their threat remains a future quantum computer running Shor's algorithm. What changes is the migration path: plans to simply switch to ML-KEM and ML-DSA should add hybrids, higher parameters and algorithm diversity. CIRG recommends choosing the highest security level each application can afford, combining schemes with different mathematical foundations, making systems able to replace a single scheme quickly, and standardising more diverse public-key schemes [3]. In March 2025 NIST selected HQC, a non-lattice scheme, as a backup key-encapsulation algorithm [13]."},
+   {h: "Impact on blockchains"},
+   {p: "Bitcoin and Ethereum use secp256k1 elliptic-curve signatures, unrelated to lattices, and researchers quoted in coverage see no immediate threat [1][4]. Bitcoin's real risk is still quantum computers and visible public keys: Project Eleven's February 2026 snapshot counted about 6.91m BTC in addresses whose keys were then visible [10]."},
+   {p: "What is affected is the choice of post-quantum signature. BIP-360 does not specify one [11], so the community must eventually choose between lattice-based schemes (ML-DSA, Falcon) and hash-based ones. Lattice signatures are smaller and kinder to block space; hash-based ones rest on more conservative assumptions but are much larger, and IOSCO notes one testnet lost about 90% of throughput after switching to post-quantum signatures [9]. This result adds long-term uncertainty to the lattice option, sharpening the trade-off and possibly slowing consensus. Post-quantum threshold signatures used by custodians are mostly lattice-based and still at the research stage."},
+   {h: "Three scenarios"},
+   {scen: [
+     {t: "Gradual improvement, never practical", px: "Likelihood: higher", v: "Impact: medium", p: "The attack improves but stays theoretical; higher parameters and hybrids become standard, and hash-based and non-lattice schemes gain ground.", cond: "Follow-up work improves constants or scope without reaching real parameters.", fail: "Concrete cost estimates for ML-KEM-768-level parameters fall.", calc: "Based on CIRG's expectation of improvement and the current cost gap [3]."},
+     {t: "Extends to real parameters", px: "Likelihood: lower", v: "Impact: high", p: "Even if a quantum computer is still needed, NIST standards would have to change; systems with a single lattice scheme and no agility pay most.", cond: "The speed-up is extended to fixed-degree, higher-rank parameter designs.", fail: "Improvements keep applying only to large ring degrees.", calc: "Inferred from CIRG's explanation of degree and rank [3]."},
+     {t: "Breakthrough on classical cryptography", px: "Likelihood: no sign yet", v: "Impact: very high", p: "AI finds a way to weaken elliptic curves or RSA without a quantum computer, sharply shortening the warning period.", cond: "A new classical algorithm for elliptic-curve discrete logs or factoring appears.", fail: "AI results stay focused on reduced versions, candidates and quantum algorithms.", calc: "Anthropic's results so far all state they do not affect deployed systems [1][6][7]."}
+   ], badge: "Illustrations, not probability forecasts; likelihoods are the author's judgement from current evidence."},
+   {h: "Timing"},
+   {table: [["Period", "Expected developments"], ["2026–2027", "Digestion: the lattice attack is re-examined and improved; hybrids and algorithm diversity become recommended practice; Bitcoin's BIP-360 and BIP-361 are unlikely to activate"], ["2028–2030", "Supervisory timelines emerge: checks may shift from whether firms have a plan to how much they have completed"], ["After 2030", "IOSCO reports a 'conservative estimate' of relevant quantum computers in 2030–2035; the sentence cites no source [9]"]]},
+   {h: "What Taiwan's banks can take from this", bank: true, lead: "Bottom line: the biggest risk is not a sudden break but a shrinking gap between finding a weakness and exploiting it; the speed of changing cryptography has to keep up."},
+   {list: ["Build a cryptographic inventory. List each system's algorithms, key lengths and certificate expiry dates; every migration starts here.", "Put external connections on hybrids first. Online banking and API gateways should adopt classical plus ML-KEM key exchange, since harvest-now-decrypt-later risk is highest there.", "Do not bet long-lived signatures on one foundation. Consider hash-based signatures, or lattice plus hash-based dual signatures, for root certificates and archives.", "Write agility into procurement. Require HSM, certificate authority, custody and MPC vendors to support algorithm swaps and provide post-quantum timelines.", "Check whether signatures can change before digital asset business. For custody, tokenised deposits or stablecoin reserves, make the ability of the chain and vendors to change signatures an entry condition.", "Track AI cryptography research routinely. Decide in advance which results trigger a parameter review, such as lattice attack costs falling into real parameter ranges."]},
+   {h: "Watch list"},
+   {table: [["Signal", "Why it matters"], ["Follow-up papers from Anthropic or others", "Whether the attack reaches fixed-degree, higher-rank real parameters"], ["CIRG follow-ups and membership", "The statement lists no members, so independence and consensus are open questions"], ["NIST guidance on hybrids and parameters", "Decides whether finance should move to higher parameters or non-lattice schemes"], ["Bitcoin's post-quantum signature choice", "Lattice or hash-based, affecting block space and migration timing"], ["Custody and MPC vendors' post-quantum roadmaps", "An entry condition for bank custody"]]},
+   {h: "Method and limitations"},
+   {p: "Anthropic's papers on GitHub could not be read directly because of site restrictions; the algorithm is described from the CIRG statement [3] and press coverage [1][2][4][5]. The CIRG statement lists no members; the press describes 21 cryptographers from MIT, Stanford, EPFL and others, a secondary account. A computation figure for the smallest parameter sets lost its superscript when extracted, so this feature quotes no number. IOSCO's 2030–2035 estimate cites no source and is not IOSCO's own probability estimate [9]. Scenarios and likelihoods are the author's inferences. Nothing here is investment advice."}
+  ],
+  sources: [
+   ["CoinDesk: Anthropic confirms major cryptography advance (30 November)", "https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences", true],
+   ["SteamDB: Anthropic publishes Claude's galactic quantum attack on lattice cryptography (aggregator)", "https://steamdb.com/en/ai/anthropic-lattice-quantum-algorithm", true],
+   ["CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography (30 November)", "https://cirg.org/statements/1/", false],
+   ["The Next Web: Anthropic's cryptography result is real but theoretical", "https://thenextweb.com/news/anthropic-cryptography-result-theoretical-not-rsa", true],
+   ["AP (via WSLS): Anthropic says it found a theoretical way to crack encryption", "https://www.wsls.com/tech/2026/12/01/anthropic-says-it-found-a-theoretical-way-to-crack-encryption-that-protects-the-internet/", true],
+   ["Anthropic: Discovering cryptographic weaknesses with Claude (28 July)", "https://www.anthropic.com/research/discovering-cryptographic-weaknesses", false],
+   ["Anthropic: Claude reveals ECDSA curve origins (16 October)", "https://www.anthropic.com/research/ecdsa-curve-origins", false],
+   ["arXiv: ETH is Dead, Long Live SH (MIT and others)", "https://arxiv.org/pdf/2611.02650", false],
+   ["IOSCO: Implications of Quantum Computing on Financial Markets (final report)", "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD833.pdf", false],
+   ["Project Eleven: Bitcoin elliptic-curve signature exposure (block 936,882)", "https://report.projecteleven.com/section-2/elliptic-curve-digital-signatures", true],
+   ["BIP-360: Pay-to-Merkle-Root (GitHub, Draft)", "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki", false],
+   ["NIST: post-quantum cryptography FIPS approved (August 2024)", "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved", false],
+   ["NIST: HQC selected as fifth post-quantum encryption algorithm (March 2025)", "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption", false]
+  ]
+ }
+},
+{
  id: "btc-ai-zero",
  date: "2026-11-27",
  charts: {

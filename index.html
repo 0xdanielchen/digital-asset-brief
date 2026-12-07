@@ -225,7 +225,7 @@ const INK = TH.ink, MUTE = TH.mute, BG = TH.bg;
 const PUB = 'https://0xdanielchen.github.io/digital-asset-brief/';
 
 // ---------- content: the published Digital Asset Brief (English edition) ----------
-const LP = {"zh": true, "italic": false, "classic": "classic.html", "dailyHash": "#daily", "featHash": "#features", "featureCat": "專題", "cardFeature": "專題", "bottomLine": "重點", "forBanks": "台灣銀行怎麼做", "cardFooter": "陳世曜  ·  虛擬資產研究", "overview": "概覽", "close": "關閉", "tagFeature": "專題", "tagDaily": "每日重點", "footer": "陳世曜 — 虛擬資產研究 2026", "footerPhone": ["陳世曜", "虛擬資產研究 2026"], "points": "補充重點", "forBanksTitle": "台灣銀行怎麼做", "viewTitle": "評析", "sources": "來源", "inShort": "三句結論", "read": "到研究網站閱讀 ↗", "readFeature": "閱讀完整專題 ↗", "storiesUnit": " 則", "all": "全部", "dailyHead": "每日重點", "featHead": "專題", "featSub": "深入分析  ·  共 3 篇", "aboutKicker": "關於我", "ctaDaily": "看每日重點", "ctaFeatures": "看專題", "botHint": "點一下機器人", "statsLabel": "目前累積", "statEds": "期每日重點", "statStories": "則追蹤新聞", "statFeats": "篇專題", "statMarkets": "個追蹤市場", "secFocus": "研究方向", "coverage": ["台灣", "香港", "新加坡", "日本", "韓國", "美國", "歐洲"], "method": "法規來源以主管機關原文為準，尚未確認的內容一律標示。", "secViews": "目前觀點", "secExp": "經歷", "secEdu": "學歷", "secBio": "背景", "secWork": "精選作品", "secContact": "聯絡", "briefSite": "舊版網頁（含完整專題與圖表）→", "note": "本站為個人研究筆記，內容不代表任職機構立場。"};
+const LP = {"zh": true, "italic": false, "classic": "classic.html", "dailyHash": "#daily", "featHash": "#features", "featureCat": "專題", "cardFeature": "專題", "bottomLine": "重點", "forBanks": "台灣銀行怎麼做", "cardFooter": "陳世曜  ·  虛擬資產研究", "overview": "概覽", "close": "關閉", "tagFeature": "專題", "tagDaily": "每日重點", "footer": "陳世曜 — 虛擬資產研究 2026", "footerPhone": ["陳世曜", "虛擬資產研究 2026"], "points": "補充重點", "forBanksTitle": "台灣銀行怎麼做", "viewTitle": "評析", "sources": "來源", "inShort": "三句結論", "read": "到研究網站閱讀 ↗", "readFeature": "閱讀完整專題 ↗", "storiesUnit": " 則", "all": "全部", "dailyHead": "每日重點", "featHead": "專題", "featSub": "深入分析  ·  共 {N} 篇", "aboutKicker": "關於我", "ctaDaily": "看每日重點", "ctaFeatures": "看專題", "botHint": "點一下機器人", "statsLabel": "目前累積", "statEds": "期每日重點", "statStories": "則追蹤新聞", "statFeats": "篇專題", "statMarkets": "個追蹤市場", "secFocus": "研究方向", "coverage": ["台灣", "香港", "新加坡", "日本", "韓國", "美國", "歐洲"], "method": "法規來源以主管機關原文為準，尚未確認的內容一律標示。", "secViews": "目前觀點", "secExp": "經歷", "secEdu": "學歷", "secBio": "背景", "secWork": "精選作品", "secContact": "聯絡", "briefSite": "舊版網頁（含完整專題與圖表）→", "note": "本站為個人研究筆記，內容不代表任職機構立場。"};
 // Content is read at runtime from the same files the daily brief already publishes
 // (profile.js, editions.js / editions.en.js, features.js), so new editions appear here automatically.
 const DATA = (() => {
@@ -953,7 +953,7 @@ const DAILY_CFG = {
 const FEAT_CFG = {
   root: $('#v-features'),
   items: () => FEATS,
-  head: phone => phone ? [[[LP.featHead, 'a']], [[LP.featSub, 'b']]] : [[[LP.featHead + '  ', 'a'], [LP.featSub, 'b']]]
+  head: phone => { const sub = LP.featSub.replace('{N}', FEATS.length); return phone ? [[[LP.featHead, 'a']], [[sub, 'b']]] : [[[LP.featHead + '  ', 'a'], [sub, 'b']]]; }
 };
 
 // =====================================================================
